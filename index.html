@@ -1,0 +1,71 @@
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    function moveNoButton() {
+        const padding = 20;
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const maxX = window.innerWidth - btnWidth - padding;
+        const maxY = window.innerHeight - btnHeight - padding;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("touchstart", moveNoButton);
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    // 🎉 Confetti function
+    function createConfetti() {
+        const colors = ["#ff4b5c", "#ffd166", "#06d6a0", "#118ab2", "#ffffff"];
+
+        for (let i = 0; i < 80; i++) {
+            const confetti = document.createElement("div");
+            confetti.style.position = "fixed";
+            confetti.style.width = "8px";
+            confetti.style.height = "8px";
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.top = "-10px";
+            confetti.style.opacity = "0.9";
+            confetti.style.borderRadius = "50%";
+            confetti.style.zIndex = "9999";
+
+            const fallDuration = 2 + Math.random() * 3;
+            confetti.style.transition = `transform ${fallDuration}s linear, opacity ${fallDuration}s`;
+
+            document.body.appendChild(confetti);
+
+            requestAnimationFrame(() => {
+                confetti.style.transform = `translateY(${window.innerHeight + 20}px) rotate(${Math.random() * 360}deg)`;
+                confetti.style.opacity = "0";
+            });
+
+            setTimeout(() => confetti.remove(), fallDuration * 1000);
+        }
+    }
+
+    yesBtn.addEventListener("click", () => {
+        createConfetti();
+        message.style.display = "block";
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+    });
+
+    // Floating hearts
+    for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 6 + Math.random() * 6 + "s";
+        heart.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(heart);
+    }
+</script> 
